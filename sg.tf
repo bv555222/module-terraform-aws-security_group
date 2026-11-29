@@ -1,6 +1,6 @@
 resource "aws_security_group" "main" {
-    name        = "${var.project}-${var.env}-sg"
-    description = "Security group for ${var.project} in ${var.env} environment"
+    name        = "${var.project}-${var.env}-${var.sg_name}"
+    description = "Security group ${var.sg_name} ${var.project} in ${var.env} environment"
     vpc_id      = var.vpc_id
 
     egress {
@@ -15,7 +15,7 @@ resource "aws_security_group" "main" {
         var.sg_tags,
         local.common_tags,
         {
-        Name = "${var.project}-${var.env}-sg"
+        Name = "${var.project}-${var.env}-${var.sg_name}"
         }
     )
 }
